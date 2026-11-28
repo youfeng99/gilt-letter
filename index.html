@@ -161,6 +161,7 @@
       letter-spacing: .035em;
     }
     .note p:last-of-type { margin-bottom: 0; }
+    .phrase { display: inline-block; max-width: 100%; }
     .keepsake.open h1 { display: none; }
     @media (prefers-reduced-motion: no-preference) {
       .keepsake.open .note { animation: unfold .55s cubic-bezier(.16,1,.3,1) both; }
@@ -213,7 +214,7 @@
       </div>
       <article class="note" id="note" aria-labelledby="salutation" tabindex="-1" hidden>
         <h2 id="salutation">给你，</h2>
-        <p>遇见好风景的时候，<wbr>我总想让你也看看。</p>
+        <p><span class="phrase">遇见好风景的时候，</span><wbr><span class="phrase">我总想让你也看看。</span></p>
         <p>这一次，我想和你一起看。</p>
       </article>
       <button class="action" id="toggle" type="button" aria-expanded="false" aria-controls="note" hidden>打开信封</button>
