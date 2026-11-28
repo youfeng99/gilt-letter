@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#141510">
+  <link rel="icon" href="data:,">
+  <title>给你的一封信</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #141510;
+      --sand: #e8d7ac;
+      --foil: #cfad72;
+      --script: "Kaiti SC", STKaiti, KaiTi, "BiauKai", "Songti SC", SimSun, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: var(--ink); }
+    body {
+      margin: 0;
+      color: var(--sand);
+      font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+    }
+    ::selection { background: #e3c78c; color: #24261e; }
+    .desk {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: max(2.75rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(2.75rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse at 35% 16%, #77705122, transparent 60%),
+        radial-gradient(ellipse at 88% 89%, #75684a13, transparent 52%),
+        #151611;
+    }
+    .desk::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .26;
+      background-image: repeating-linear-gradient(122deg, transparent 0 2px, #88826a18 2px 3px, transparent 3px 5px);
+      pointer-events: none;
+    }
+    .edge {
+      position: absolute;
+      inset: clamp(.75rem, 2.8vw, 2.3rem);
+      border: 1px solid #c6a87438;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .edge::before, .edge::after {
+      content: "";
+      width: clamp(1.7rem, 5vw, 3.8rem);
+      aspect-ratio: 1;
+      position: absolute;
+      background: repeating-radial-gradient(circle at 0 0, transparent 0 6px, #b9985c59 6.5px 7px, transparent 7.5px 10px);
+      clip-path: circle(100% at 0 0);
+    }
+    .edge::before { inset: 0 auto auto 0; }
+    .edge::after { inset: auto 0 0 auto; transform: rotate(180deg); }
+    .keepsake {
+      width: min(100%, 33rem);
+      text-align: center;
+    }
+    .envelope {
+      width: min(85%, 24.5rem);
+      aspect-ratio: 1.68;
+      position: relative;
+      margin: .75rem auto 0;
+      isolation: isolate;
+      transform: rotate(-5deg);
+      border-radius: 2px;
+      border: 1px solid #99815b;
+      background:
+        repeating-linear-gradient(39deg, #cbb78509 0 1px, transparent 1px 4px),
+        linear-gradient(150deg, #414236, #2d3026 56%, #20241c);
+      box-shadow: 0 1rem 1.7rem -.55rem #060703bd, 0 .15rem .23rem #0008;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid #bd9e653e;
+    }
+    .folds { position: absolute; width: 100%; height: 100%; inset: 0; }
+    .seal {
+      position: absolute;
+      top: 58%; left: 50%;
+      width: 17%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      border-radius: 48% 51% 47% 50% / 50% 46% 52% 47%;
+      background: conic-gradient(from 28deg, #8e6e3e, #dbbd7e 19%, #8b6737 37%, #caae72 62%, #ebd59a 78%, #8e6e3e);
+      box-shadow: inset 1px 1px 2px #ffedbf, inset -1px -2px 2px #664720, 1px 3px 4px #16170fa6;
+    }
+    .seal::before {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      border: 1px solid #795a32;
+      border-radius: 50%;
+      box-shadow: inset 1px 1px 1px #f0d9a166, 1px 1px 1px #f1d697;
+    }
+    .seal svg { width: 59%; height: 59%; fill: none; stroke: #75552d; stroke-width: 1.5; }
+    h1 {
+      margin: clamp(2.35rem, 7vh, 4rem) 0 0;
+      padding-left: .10em;
+      font: 400 clamp(1.85rem, 6.4vw, 2.85rem)/1.4 var(--script);
+      letter-spacing: .10em;
+      color: #eadaaf;
+    }
+    .action {
+      min-width: 8.7rem;
+      min-height: 2.85rem;
+      margin: 1.5rem 0 0;
+      padding: .68rem 1.5rem;
+      border: 1px solid #ac8f61;
+      border-radius: 2px;
+      background: #be9b6312;
+      color: #eeddb7;
+      font-family: inherit;
+      font-size: 1rem;
+      letter-spacing: .11em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .action:focus-visible { outline: 2px solid #f3d291; outline-offset: 5px; }
+    .action:active { background: #c0a36d30; }
+    @media (hover: hover) { .action:hover { color: #181910; background: #dabd84; } }
+    .note {
+      --rule: #9e825348;
+      position: relative;
+      isolation: isolate;
+      text-align: left;
+      padding: clamp(2.2rem, 7.5vw, 4rem) clamp(1.55rem, 8vw, 4rem);
+      color: #343126;
+      box-shadow: 0 .8rem 1.9rem #06070370;
+      background: linear-gradient(112deg, #eadfc3, #f5ead1 43%, #e9ddbf);
+    }
+    .note::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: .55rem;
+      border: 1px solid var(--rule);
+      pointer-events: none;
+    }
+    .note:focus { outline: none; }
+    .note h2 { margin: 0 0 1.8rem; font: 400 1.6rem/1.4 var(--script); }
+    .note p {
+      margin: 0 0 .9em;
+      font: 400 clamp(1.1rem, 4.6vw, 1.5rem)/1.9 var(--script);
+      letter-spacing: .035em;
+    }
+    .note p:last-of-type { margin-bottom: 0; }
+    .keepsake.open h1 { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .keepsake.open .note { animation: unfold .55s cubic-bezier(.16,1,.3,1) both; }
+      @keyframes unfold {
+        from { opacity: .35; transform: translateY(12px) rotate(-1.3deg); }
+        to { opacity: 1; transform: translateY(0) rotate(0); }
+      }
+    }
+    @media (max-height: 450px) and (min-width: 500px) {
+      .desk { padding-block: 1.8rem; }
+      .envelope { width: 10.5rem; }
+      h1, .action { margin-top: 1rem; }
+      .note { padding-block: 1.6rem; }
+      .note h2 { margin-bottom: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="desk" aria-label="给你的一封信">
+    <span class="edge" aria-hidden="true"></span>
+    <div class="keepsake" id="keepsake">
+      <div id="cover">
+        <div class="envelope" aria-hidden="true">
+          <svg class="folds" viewBox="0 0 336 200" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="flap" x2=".75" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#454539"/><stop offset="1" stop-color="#292d23"/>
+              </linearGradient>
+              <linearGradient id="gold">
+                <stop stop-color="#9c8153"/><stop offset=".33" stop-color="#d1b988"/>
+                <stop offset=".65" stop-color="#857044"/><stop offset="1" stop-color="#d4b47d"/>
+              </linearGradient>
+              <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                <path d="M0 0V3" stroke="#d8cc9c" stroke-opacity=".09" stroke-width=".65"/>
+              </pattern>
+            </defs>
+            <path d="M0 200 127 99m209 101L209 99" fill="none" stroke="#aa9161" stroke-opacity=".62"/>
+            <path d="M0 4 158 125Q168 134 178 125L336 4V0H0Z" fill="#171b13" opacity=".52"/>
+            <path d="M0 0 159 118Q168 125 177 118L336 0Z" fill="url(#flap)" stroke="url(#gold)"/>
+            <path d="M0 0 159 118Q168 125 177 118L336 0Z" fill="url(#lines)"/>
+            <path d="M8 0 160 112Q168 118 176 112L328 0" fill="none" stroke="url(#gold)" stroke-opacity=".57" stroke-width=".65"/>
+          </svg>
+          <span class="seal">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M10 32Q19 25 29 8M15.5 27Q7 24 9 17Q16 18 15.5 27ZM20.1 21Q13 17 15.6 11Q22 13 20.1 21ZM24.2 15.1Q23 7 29 5Q32 11 24.2 15.1ZM18.4 23.4Q24 16 31.5 18Q30 24.5 18.4 23.4Z"/>
+            </svg>
+          </span>
+        </div>
+        <h1>给你的一封信</h1>
+      </div>
+      <article class="note" id="note" aria-labelledby="salutation" tabindex="-1" hidden>
+        <h2 id="salutation">给你，</h2>
+        <p>遇见好风景的时候，<wbr>我总想让你也看看。</p>
+        <p>这一次，我想和你一起看。</p>
+      </article>
+      <button class="action" id="toggle" type="button" aria-expanded="false" aria-controls="note" hidden>打开信封</button>
+      <noscript>
+        <style>#cover { display: none; } #note[hidden] { display: block !important; }</style>
+      </noscript>
+    </div>
+  </main>
+  <script>
+    const keepsake = document.getElementById("keepsake");
+    const cover = document.getElementById("cover");
+    const note = document.getElementById("note");
+    const toggle = document.getElementById("toggle");
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      const opening = note.hidden;
+      cover.hidden = opening;
+      note.hidden = !opening;
+      keepsake.classList.toggle("open", opening);
+      toggle.setAttribute("aria-expanded", String(opening));
+      toggle.textContent = opening ? "收起信笺" : "打开信封";
+      if (opening) note.focus();
+      else toggle.focus();
+    });
+  </script>
+</body>
+</html>
